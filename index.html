@@ -1606,6 +1606,19 @@
         .hero-img{ width:100% !important; height:48vh !important; object-position:center 14% !important; border-bottom-left-radius:0; }
       }
     </style>
+
+    <style id="tablet-center-fix">
+      /* 平板置中修正：主視覺滿版置頂、登入卡置中 */
+      .member-card{ margin-left:auto !important; margin-right:auto !important; }
+      @media (min-width:641px) and (max-width:1100px){
+        .hero-img{ width:100% !important; height:44vh !important; object-position:center 14% !important; border-bottom-left-radius:0 !important; }
+        .member-gate{ padding-top:35vh !important; }
+        .report-view{ padding-top:36vh !important; }
+        .member-card{ max-width:560px !important; width:calc(100% - 40px) !important; }
+        .top-runner{ top:calc(44vh - 98px) !important; }
+        header.top{ min-height:300px; }
+      }
+    </style>
   </head>
   <body class="auth-locked">
     <div class="pearl-bg" aria-hidden="true"><img class="pearl-bg-img" src="pearl-bg.webp" alt="" decoding="async"></div>
