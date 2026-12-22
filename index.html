@@ -2960,7 +2960,10 @@
         $("dlgBody").innerHTML =
           "<h2 class='sec'>" + esc(rep.name) + " 的檢測報告</h2>" +
           "<p class='sub'>" + fmtTime(rep.time) + "・" + esc(rep.age) + "・" + esc(rep.gender) + "・" + esc(rep.city) + (rep.phone ? "・" + esc(rep.phone) : "") + "<br />綜合評分：<b style='font-size:19px;'>" + rep.overall + " 分</b>（" + gradeOf(rep.overall) + "）" + (rep.usedPhoto ? "・含照片輔助分析" : "・僅問卷評分") + "</p>" +
-          (rep.photo ? '<img src="' + esc(rep.photo) + '" alt="檢測照片" style="width:130px;border-radius:10px;display:block;margin-bottom:8px;" />' : "") +
+          (function(){ var sp = rep.sidePhotos || {}; var shots = [["正臉", rep.photo], ["右側臉", sp.right], ["左側臉", sp.left]].filter(function(x){ return x[1]; });
+            if (!shots.length) return "<p class='sub'>本份報告沒有拍照存檔。</p>";
+            return "<h3 style='margin:14px 0 8px;font-size:15px;'>拍照存檔（後台可看、可下載）</h3><div style='display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;'>" +
+              shots.map(function(x){ return "<figure style='margin:0;text-align:center;'><img src='" + esc(x[1]) + "' alt='" + x[0] + "檢測照片' style='width:130px;max-width:30vw;border-radius:10px;display:block;' /><figcaption style='font-size:12.5px;margin-top:4px;'>" + x[0] + " <a href='" + esc(x[1]) + "' download='夏蒂紗檢測照片_" + x[0] + ".jpg'>下載存檔</a></figcaption></figure>"; }).join("") + "</div>"; })() +
           dims +
           "<h3 style='margin:18px 0 6px;font-size:16px;'>推薦產品</h3>" +
           "<p style='margin:0;font-size:14.5px;line-height:1.9;'>" + rep.recos.map(function(c){ var p = PRODUCTS[c]; return c + " " + p.name + "（" + p.tags.join("、") + "）"; }).join("<br />") + "</p>";
@@ -3641,6 +3644,10 @@
           (rep.testType === "quick" ? "・照片判讀" : rep.usedPhoto ? "・含照片輔助分析" : "・僅問卷評分") + "</div></div>" +
           '<div class="dual"><span>儀器八項 <b>' + (rep.deviceOverall != null ? rep.deviceOverall : "–") +
           '</b> 分</span><span>現有八項 <b>' + (rep.existingOverall != null ? rep.existingOverall : "–") + "</b> 分</span></div>";
+        /* 客戶檢測完畢後自行看到拍照完後的資訊：正臉＋左右側臉 */
+        (function(){ var sp = rep.sidePhotos || {}; var shots = [["正臉", rep.photo], ["右側臉", sp.right], ["左側臉", sp.left]].filter(function(x){ return x[1]; });
+          if (shots.length) $("repSummaryRow").innerHTML += "<div style='flex-basis:100%;margin-top:10px;'><b style='font-size:14px;'>你的檢測照片</b><div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;'>" +
+            shots.map(function(x){ return "<figure style='margin:0;text-align:center;'><img src='" + esc(x[1]) + "' alt='" + x[0] + "檢測照片' style='width:110px;max-width:28vw;border-radius:10px;display:block;' /><figcaption style='font-size:12.5px;margin-top:4px;'>" + x[0] + "</figcaption></figure>"; }).join("") + "</div></div>"; })();
         $("topFocus").innerHTML = "<h3>護膚重點</h3>" + worst.map(function (id, i) {
           var d = ALLMAP[id], s = rep.scores[id];
           return '<button class="topitem" data-dim="' + id + '"><span class="rank">TOP ' + (i + 1) +
@@ -3882,7 +3889,10 @@
           " 分</b>（" + gradeOf(rep.overall) + "）・儀器八項 " + (rep.deviceOverall != null ? rep.deviceOverall : "–") +
           " 分・現有八項 " + (rep.existingOverall != null ? rep.existingOverall : "–") + " 分" +
           (rep.usedPhoto ? "・含照片輔助分析" : "・僅問卷評分") + "</p>" +
-          (rep.photo ? '<img src="' + esc(rep.photo) + '" alt="檢測照片" style="width:130px;border-radius:10px;display:block;margin-bottom:8px;" />' : "") +
+          (function(){ var sp = rep.sidePhotos || {}; var shots = [["正臉", rep.photo], ["右側臉", sp.right], ["左側臉", sp.left]].filter(function(x){ return x[1]; });
+            if (!shots.length) return "<p class='sub'>本份報告沒有拍照存檔。</p>";
+            return "<h3 style='margin:14px 0 8px;font-size:15px;'>拍照存檔（後台可看、可下載）</h3><div style='display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;'>" +
+              shots.map(function(x){ return "<figure style='margin:0;text-align:center;'><img src='" + esc(x[1]) + "' alt='" + x[0] + "檢測照片' style='width:130px;max-width:30vw;border-radius:10px;display:block;' /><figcaption style='font-size:12.5px;margin-top:4px;'>" + x[0] + " <a href='" + esc(x[1]) + "' download='夏蒂紗檢測照片_" + x[0] + ".jpg'>下載存檔</a></figcaption></figure>"; }).join("") + "</div>"; })() +
           "<h3 style='margin:16px 0 6px;font-size:15px;'>檢測人員基本資料</h3>" +
           "<table style='width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;'>" +
           [["姓名", rep.name], ["性別", rep.gender], ["出生年月", rep.birthYear ? rep.birthYear + "/" + rep.birthMonth : ""],
