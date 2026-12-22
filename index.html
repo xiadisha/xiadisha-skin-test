@@ -1619,6 +1619,21 @@
         header.top{ min-height:300px; }
       }
     </style>
+
+    <style id="tablet-fullsize-fix">
+      /* 平板滿版放大：版面撐滿 iPad 畫面 */
+      @media (min-width:641px) and (max-width:1400px){
+        .hero-img{ height:54vh !important; }
+        .member-gate{ padding-top:44vh !important; }
+        .member-card{ max-width:760px !important; width:calc(100% - 48px) !important; padding:34px 38px !important; }
+        .member-card h1{ font-size:34px !important; }
+        .member-card .sub{ font-size:17px !important; line-height:1.65 !important; }
+        .member-card label{ font-size:16px !important; }
+        .member-card input{ font-size:17px !important; min-height:54px !important; }
+        .member-card .btn{ font-size:18px !important; min-height:56px !important; }
+        .top-runner{ top:calc(54vh - 98px) !important; }
+      }
+    </style>
   </head>
   <body class="auth-locked">
     <div class="pearl-bg" aria-hidden="true"><img class="pearl-bg-img" src="pearl-bg.webp" alt="" decoding="async"></div>
