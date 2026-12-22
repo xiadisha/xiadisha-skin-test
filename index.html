@@ -2,9 +2,25 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
+    <!-- 安全防護：禁止搜尋引擎索引、限制資源來源、防點擊劫持（frame-ancestors 需 HTTP header，meta 不支援，見 frame-busting script） -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://vdjsgowvqwbarxgcapza.supabase.co wss://vdjsgowvqwbarxgcapza.supabase.co; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://vdjsgowvqwbarxgcapza.supabase.co; frame-src 'none'; upgrade-insecure-requests" />
+    <style id="antiClickjack">body{display:none !important;}</style>
+    <script>
+      /* 防點擊劫持：禁止被嵌入 iframe（X-Frame-Options 等效，GitHub Pages 無法自訂 header）。
+         被嵌入時 body 保持隱藏不顯示，並嘗試跳出框架；正常開啟才解除隱藏。 */
+      if (window.top === window.self) {
+        var ac = document.getElementById("antiClickjack");
+        if (ac) ac.parentNode.removeChild(ac);
+      } else {
+        try { window.top.location.replace(window.self.location.href); } catch (e) {}
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0a1f3d" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f8f2e7" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1154,6 +1170,137 @@
         .brandrow .en{ display:none; }
       }
     </style>
+
+    <style id="pearl-shell-bg">
+      /* ===== 珍珠貝殼線條滿版背景（2026-12-22 使用者指定：背景太黑，改珍珠貝殼）===== */
+      :root{
+        color-scheme:light;
+        --bg:#f8f2e7; --bg2:#f3ead9;
+        --panel:rgba(255,253,247,.96); --panel2:#fbf6ea;
+        --ink:#22304a; --muted:#6b7280; --line:#e2d3ae;
+        --fieldline:#c9b586; --ph:#8a93a3;
+        --shadow:0 16px 40px rgba(120,96,52,.16);
+        --hud:rgba(201,169,97,.14);
+      }
+      html{ background:#f8f2e7; }
+      body{ background:transparent; color:var(--ink); }
+      body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; animation:none;
+        background-color:#f8f2e7;
+        background-image:
+          radial-gradient(900px 520px at 12% -6%, rgba(255,214,224,.55), transparent 62%),
+          radial-gradient(900px 560px at 92% 8%, rgba(191,224,240,.52), transparent 62%),
+          radial-gradient(1000px 640px at 50% 112%, rgba(255,236,190,.60), transparent 64%),
+          linear-gradient(155deg, rgba(255,255,255,.72) 0%, rgba(248,242,231,.28) 38%, rgba(238,230,214,.55) 72%, rgba(255,250,238,.72) 100%),
+          url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%271%27%20x2%3D%271%27%20y2%3D%270%27%3E%0A%3Cstop%20offset%3D%270%27%20stop-color%3D%27%238a6a2a%27%2F%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23d9b96a%27%2F%3E%3Cstop%20offset%3D%27.62%27%20stop-color%3D%27%23fff3cf%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23b98c3e%27%2F%3E%0A%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%0A%3Cg%20stroke%3D%27rgba%28120%2C88%2C32%2C0.34%29%27%20stroke-width%3D%273.4%27%20transform%3D%27translate%280%202%29%27%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2738%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2768%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2798%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27128%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27158%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27188%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27218%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L-30%2092%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L8%2042%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L58%208%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L120%20-8%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L182%208%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L232%2042%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L270%2092%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20stroke-width%3D%272.6%27%20transform%3D%27translate%280%20-1.6%29%27%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2738%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2768%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2798%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27128%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27158%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27188%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27218%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27url%28%23g%29%27%20stroke-width%3D%272.4%27%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2738%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2768%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2798%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27128%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27158%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27188%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27218%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27rgba%28216%2C164%2C178%2C0.50%29%27%20stroke-width%3D%271.5%27%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2753%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2783%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27113%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27143%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27173%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27203%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27url%28%23g%29%27%20stroke-width%3D%271.7%27%20opacity%3D%270.92%27%3E%3Cpath%20d%3D%27M120%20238%20L-30%2092%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L8%2042%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L58%208%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L120%20-8%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L182%208%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L232%2042%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L270%2092%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27rgba%28151%2C183%2C205%2C0.46%29%27%20stroke-width%3D%271.3%27%3E%3Cpath%20d%3D%27M120%20238%20L-12%20150%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L34%2020%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L88%20-2%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L152%20-2%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L206%2020%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L252%20150%27%2F%3E%3C%2Fg%3E%0A%3Ccircle%20cx%3D%27120%27%20cy%3D%27240%27%20r%3D%279%27%20fill%3D%27url%28%23g%29%27%20stroke%3D%27rgba%28120%2C88%2C32%2C0.55%29%27%20stroke-width%3D%271.4%27%2F%3E%0A%3Ccircle%20cx%3D%27116%27%20cy%3D%27236%27%20r%3D%273%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20stroke%3D%27none%27%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+        background-size:auto, auto, auto, auto, 240px 240px;
+        background-repeat:no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+        background-position:center, center, center, center, center top;
+      }
+      header.top{
+        background-color:#f8f2e7;
+        background-image:
+          radial-gradient(700px 340px at 88% -20%, rgba(191,224,240,.55), transparent 62%),
+          radial-gradient(700px 340px at 6% 0%, rgba(255,214,224,.52), transparent 62%),
+          linear-gradient(155deg, rgba(255,255,255,.78), rgba(248,242,231,.42) 55%, rgba(255,236,190,.55)),
+          url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%271%27%20x2%3D%271%27%20y2%3D%270%27%3E%0A%3Cstop%20offset%3D%270%27%20stop-color%3D%27%238a6a2a%27%2F%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23d9b96a%27%2F%3E%3Cstop%20offset%3D%27.62%27%20stop-color%3D%27%23fff3cf%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23b98c3e%27%2F%3E%0A%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%0A%3Cg%20stroke%3D%27rgba%28120%2C88%2C32%2C0.34%29%27%20stroke-width%3D%273.4%27%20transform%3D%27translate%280%202%29%27%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2738%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2768%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2798%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27128%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27158%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27188%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27218%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L-30%2092%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L8%2042%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L58%208%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L120%20-8%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L182%208%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L232%2042%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L270%2092%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20stroke-width%3D%272.6%27%20transform%3D%27translate%280%20-1.6%29%27%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2738%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2768%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2798%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27128%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27158%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27188%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27218%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27url%28%23g%29%27%20stroke-width%3D%272.4%27%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2738%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2768%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2798%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27128%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27158%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27188%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27218%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27rgba%28216%2C164%2C178%2C0.50%29%27%20stroke-width%3D%271.5%27%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2753%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%2783%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27113%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27143%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27173%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27238%27%20r%3D%27203%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27url%28%23g%29%27%20stroke-width%3D%271.7%27%20opacity%3D%270.92%27%3E%3Cpath%20d%3D%27M120%20238%20L-30%2092%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L8%2042%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L58%208%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L120%20-8%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L182%208%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L232%2042%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L270%2092%27%2F%3E%3C%2Fg%3E%0A%3Cg%20stroke%3D%27rgba%28151%2C183%2C205%2C0.46%29%27%20stroke-width%3D%271.3%27%3E%3Cpath%20d%3D%27M120%20238%20L-12%20150%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L34%2020%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L88%20-2%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L152%20-2%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L206%2020%27%2F%3E%3Cpath%20d%3D%27M120%20238%20L252%20150%27%2F%3E%3C%2Fg%3E%0A%3Ccircle%20cx%3D%27120%27%20cy%3D%27240%27%20r%3D%279%27%20fill%3D%27url%28%23g%29%27%20stroke%3D%27rgba%28120%2C88%2C32%2C0.55%29%27%20stroke-width%3D%271.4%27%2F%3E%0A%3Ccircle%20cx%3D%27116%27%20cy%3D%27236%27%20r%3D%273%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20stroke%3D%27none%27%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+        background-size:auto, auto, auto, 200px 200px;
+        background-repeat:no-repeat, no-repeat, no-repeat, repeat;
+        color:var(--ink);
+        border-bottom:1px solid rgba(201,169,97,.70);
+        box-shadow:0 12px 32px rgba(120,96,52,.14);
+        min-height:0;
+      }
+      header.top::after{ background:none; }
+      .brandrow .t1{ color:var(--navy); -webkit-text-fill-color:var(--navy); text-shadow:0 1px 0 rgba(255,255,255,.85); }
+      .brandrow .t2{ color:#8a6a2a; text-shadow:0 1px 0 rgba(255,255,255,.85); }
+      .brandrow .en{ color:#8a6a2a; background:rgba(255,253,247,.62); border-color:rgba(201,169,97,.45); }
+      .chip,.chip.cy{ color:#7c5f24; background:rgba(255,253,247,.72); border-color:rgba(201,169,97,.65); }
+      nav.tabs button{ color:var(--navy); background:rgba(255,253,247,.78); border-color:rgba(201,169,97,.60); }
+      nav.tabs button[aria-selected="true"]{ background:linear-gradient(135deg,#e6d29b,#c9a961); color:#16263f; border-color:#b3924c; }
+      .member-bar{ background:rgba(255,253,247,.92); border-bottom:1px solid rgba(201,169,97,.55); color:var(--ink); }
+      .member-bar button{ border-color:rgba(201,169,97,.75); color:#7c5f24; background:rgba(255,255,255,.65); }
+      .member-admin{ background:rgba(248,242,231,.72); }
+      dialog::backdrop{ background:rgba(90,72,40,.32); }
+      footer{ color:#6b7280; }
+      footer a{ color:#8a6a2a; }
+      .company-name{ color:#7c5f24; }
+      .official-line{ color:#7c5f24 !important; border-color:rgba(201,169,97,.75); background:rgba(255,253,247,.80); }
+      .official-line:hover,.official-line:focus-visible{ color:#5f4714 !important; border-color:#b3924c; }
+      .report-view h1{ color:var(--navy); -webkit-text-fill-color:var(--navy); text-shadow:0 1px 0 rgba(255,255,255,.85); }
+      .report-view .rv-brand{ color:#8a6a2a; }
+      .report-view .rv-date{ color:var(--muted); }
+      @media (max-width:640px){
+        body::before{ background-size:auto, auto, auto, auto, 190px 190px; }
+        header.top{ min-height:0; }
+        header.top .tabs{ margin-top:18px; }
+        .member-gate{ align-items:center !important; padding-top:calc(18px + env(safe-area-inset-top,0px)) !important; }
+        .report-view{ padding-top:24px !important; }
+      }
+    </style>
+
+    <style id="pearl-3d-buttons">
+      /* ===== 所有按鈕立體感（2026-12-22 使用者指定）===== */
+      button,.btn,.member-primary,.member-secondary,.member-tabs button,nav.tabs button,
+      .testtype button,.recotabs button,.tracktabs button,.member-row button,.official-line{
+        border-radius:12px;
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.95),
+          inset 0 -3px 6px rgba(120,88,32,.22),
+          inset 1px 0 0 rgba(255,255,255,.55),
+          inset -1px 0 0 rgba(120,88,32,.14),
+          0 2px 0 rgba(150,116,52,.55),
+          0 6px 14px rgba(120,96,52,.22),
+          0 12px 24px rgba(120,96,52,.12) !important;
+        transform:translateY(0);
+        transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      }
+      .btn,.member-secondary,.member-tabs button,nav.tabs button,.testtype button,
+      .recotabs button,.tracktabs button,.member-row button{
+        background:linear-gradient(180deg,#ffffff 0%,#fffaf0 42%,#f3e7c8 100%) !important;
+        border:1px solid rgba(185,140,62,.72) !important;
+        color:var(--navy) !important;
+      }
+      .btn.gold,.member-primary,.member-tabs button[aria-selected="true"],
+      nav.tabs button[aria-selected="true"],.recotabs button[aria-selected="true"],
+      .tracktabs button[aria-selected="true"],.member-row button.primary,
+      .testtype button[aria-pressed="true"]{
+        background:linear-gradient(180deg,#fff6d8 0%,#ecd9a8 34%,#d9b96a 68%,#b98c3e 100%) !important;
+        border:1px solid #a37f33 !important;
+        color:#2a2110 !important;
+        text-shadow:0 1px 0 rgba(255,255,255,.75);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.98),
+          inset 0 -4px 8px rgba(120,88,32,.38),
+          inset 1px 0 0 rgba(255,255,255,.65),
+          inset -1px 0 0 rgba(120,88,32,.22),
+          0 3px 0 rgba(133,99,36,.75),
+          0 8px 18px rgba(150,116,52,.34),
+          0 16px 30px rgba(150,116,52,.16) !important;
+      }
+      .btn.cyber{
+        background:linear-gradient(180deg,#2a4a78 0%,#123a6e 48%,#0a1f3d 100%) !important;
+        border:1px solid #081a36 !important; color:#f0e3c2 !important;
+        text-shadow:0 1px 2px rgba(0,0,0,.55);
+      }
+      .official-line{
+        background:linear-gradient(180deg,#ffffff 0%,#fffaf0 45%,#f3e7c8 100%) !important;
+        border:1px solid rgba(185,140,62,.78) !important;
+      }
+      button:hover,.btn:hover,.official-line:hover{ filter:brightness(1.04); transform:translateY(-1px); }
+      button:active,.btn:active,.official-line:active{
+        transform:translateY(2px);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.85),
+          inset 0 3px 8px rgba(120,88,32,.30),
+          0 1px 0 rgba(150,116,52,.55),
+          0 3px 8px rgba(120,96,52,.20) !important;
+      }
+      button:disabled{ filter:grayscale(.35); opacity:.55; transform:none; }
+      .chip,.steps span{
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 4px rgba(120,88,32,.16), 0 3px 8px rgba(120,96,52,.16);
+      }
+    </style>
   </head>
   <body class="auth-locked">
     <!-- ================= 公開會員版閘門 ================= -->
@@ -1226,7 +1373,7 @@
         </div>
 
         <div class="member-msg" id="memberMsg" role="alert"></div>
-        <a class="official-line" href="https://lin.ee/T8ATEwM" target="_blank" rel="noopener"><span class="line-badge">LINE</span>夏蒂紗官方 LINE</a>
+        <a class="official-line" href="https://lin.ee/T8ATEwM" target="_blank" rel="noopener noreferrer"><span class="line-badge">LINE</span>夏蒂紗官方 LINE</a>
         <div class="company-name">蓮馥生技股份有限公司</div>
       </section>
     </main>
@@ -1589,9 +1736,9 @@
           <svg class="botic sm" viewBox="0 0 100 104"><line x1="50" y1="8" x2="50" y2="20" stroke="#c9a961" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="7" r="5" fill="#f0d992"/><rect x="13" y="35" width="10" height="19" rx="4" fill="#c39a4a"/><rect x="77" y="35" width="10" height="19" rx="4" fill="#c39a4a"/><rect x="22" y="20" width="56" height="46" rx="13" fill="#0d2a52" stroke="#c9a961" stroke-width="2.5"/><rect x="31" y="32" width="38" height="18" rx="9" fill="#081a36"/><circle cx="42" cy="41" r="4.5" fill="#c9a961"/><circle cx="58" cy="41" r="4.5" fill="#c9a961"/><path d="M42 57 q8 6 16 0" stroke="#f0d992" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 66 h34 l5 28 a6 6 0 0 1 -6 7 h-32 a6 6 0 0 1 -6 -7 z" fill="#123a6e" stroke="#c9a961" stroke-width="2.5"/><circle cx="50" cy="83" r="6" fill="#f0d992"/></svg>
         </div>
         夏蒂紗 XIADISHA・外泌體保養品全系列｜官網
-        <a href="https://www.xiadisha.com/" target="_blank" rel="noopener">www.xiadisha.com</a><br />
-        <a class="official-line" href="https://lin.ee/T8ATEwM" target="_blank" rel="noopener"><span class="line-badge">LINE</span>夏蒂紗官方 LINE</a><br />
-        <a href="https://lin.ee/T8ATEwM" target="_blank" rel="noopener">https://lin.ee/T8ATEwM</a><br />
+        <a href="https://www.xiadisha.com/" target="_blank" rel="noopener noreferrer">www.xiadisha.com</a><br />
+        <a class="official-line" href="https://lin.ee/T8ATEwM" target="_blank" rel="noopener noreferrer"><span class="line-badge">LINE</span>夏蒂紗官方 LINE</a><br />
+        <a href="https://lin.ee/T8ATEwM" target="_blank" rel="noopener noreferrer">https://lin.ee/T8ATEwM</a><br />
         <span class="company-name">蓮馥生技股份有限公司</span><br />
         本頁檢測結果僅供保養參考，非醫療診斷。
       </footer>
@@ -2485,11 +2632,11 @@
           var worst = DIMS.map(function(d){ return d.id; }).sort(function(a, b){ return r.scores[a] - r.scores[b]; }).slice(0, 3);
           var mini = DIMS.map(function(d){ return d.name + " " + r.scores[d.id]; }).join("・");
           return '<div class="rep">' +
-            (r.photo ? '<img class="thumb" src="' + r.photo + '" alt="' + esc(r.name) + ' 的檢測照片" />' : "") +
+            (r.photo ? '<img class="thumb" src="' + esc(r.photo) + '" alt="' + esc(r.name) + ' 的檢測照片" />' : "") +
             '<div class="who"><b>' + esc(r.name) + '</b><div>' + fmtTime(r.time) + "・" + esc(r.age) + "・" + esc(r.gender) + "・" + esc(r.city) + (r.usedPhoto ? "・含照片分析" : "・僅問卷") + '</div></div>' +
             '<div class="osc">' + r.overall + '<span style="font-size:12px;"> 分</span></div>' +
-            '<button class="btn" data-view="' + r.id + '">看完整報告</button>' +
-            '<div class="mini">最需留意：' + worst.map(function(w){ return DIMMAP[w].name + " " + r.scores[w]; }).join("、") + "<br />" + mini + "<br />推薦：" + r.recos.join("、") + '</div>' +
+            '<button class="btn" data-view="' + esc(r.id) + '">看完整報告</button>' +
+            '<div class="mini">最需留意：' + worst.map(function(w){ return DIMMAP[w].name + " " + r.scores[w]; }).join("、") + "<br />" + mini + "<br />推薦：" + esc((r.recos || []).join("、")) + '</div>' +
             "</div>";
         }).join("");
         Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function(btn){
@@ -2515,7 +2662,7 @@
         $("dlgBody").innerHTML =
           "<h2 class='sec'>" + esc(rep.name) + " 的檢測報告</h2>" +
           "<p class='sub'>" + fmtTime(rep.time) + "・" + esc(rep.age) + "・" + esc(rep.gender) + "・" + esc(rep.city) + (rep.phone ? "・" + esc(rep.phone) : "") + "<br />綜合評分：<b style='font-size:19px;'>" + rep.overall + " 分</b>（" + gradeOf(rep.overall) + "）" + (rep.usedPhoto ? "・含照片輔助分析" : "・僅問卷評分") + "</p>" +
-          (rep.photo ? '<img src="' + rep.photo + '" alt="檢測照片" style="width:130px;border-radius:10px;display:block;margin-bottom:8px;" />' : "") +
+          (rep.photo ? '<img src="' + esc(rep.photo) + '" alt="檢測照片" style="width:130px;border-radius:10px;display:block;margin-bottom:8px;" />' : "") +
           dims +
           "<h3 style='margin:18px 0 6px;font-size:16px;'>推薦產品</h3>" +
           "<p style='margin:0;font-size:14.5px;line-height:1.9;'>" + rep.recos.map(function(c){ var p = PRODUCTS[c]; return c + " " + p.name + "（" + p.tags.join("、") + "）"; }).join("<br />") + "</p>";
@@ -2544,7 +2691,7 @@
         var rows = reports.map(function(r){
           var base = [r.id, fmtTime(r.time), r.name, r.phone || "", r.age, r.gender, r.city, r.overall];
           DIMS.forEach(function(d){ base.push(r.scores[d.id]); });
-          base.push(r.recos.join("、"));
+          base.push((r.recos || []).join("、"));
           base.push(r.usedPhoto ? "是" : "否");
           return base;
         });
@@ -2764,13 +2911,30 @@
           }
         } catch (e) { /* 私密瀏覽無法保存時，報告仍留在本頁 */ }
       }
+      /* 本機儲存報告清洗：數值強制轉數字、照片只接受 data:image、推薦只接受產品代碼，防儲存型 XSS */
+      function sanitizeReport(r) {
+        function num(v) { var n = Number(v); return isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 0; }
+        r.time = new Date(r.time);
+        ["name","phone","email","gender","city","age","birthYear","birthMonth","testType"].forEach(function (k) {
+          r[k] = r[k] == null ? "" : String(r[k]);
+        });
+        r.id = String(r.id || "");
+        r.overall = num(r.overall);
+        if (r.deviceOverall != null) r.deviceOverall = num(r.deviceOverall);
+        if (r.existingOverall != null) r.existingOverall = num(r.existingOverall);
+        if (!r.scores || typeof r.scores !== "object") r.scores = {};
+        Object.keys(r.scores).forEach(function (k) { r.scores[k] = num(r.scores[k]); });
+        if (!(typeof r.photo === "string" && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(r.photo))) delete r.photo;
+        r.recos = Array.isArray(r.recos) ? r.recos.filter(function (c) { return /^P\d{2}$/.test(String(c)); }) : [];
+        return r;
+      }
       (function loadReports() {
         try {
           var raw = localStorage.getItem(REPORTS_KEY);
           if (!raw) return;
           var arr = JSON.parse(raw);
           if (!Array.isArray(arr)) return;
-          reports = arr.map(function (r) { r.time = new Date(r.time); return r; });
+          reports = arr.filter(function (r) { return r && typeof r === "object"; }).map(sanitizeReport);
         } catch (e) { /* 讀不到就從空白開始，不報錯 */ }
       })();
       function previousReport(rep) {
@@ -3123,7 +3287,7 @@
             (rep.metrics && rep.metrics.lightLabel ? "拍攝光線：" + rep.metrics.lightLabel + "，已做白平衡校正；本報告為 AI 估算參考，非醫療診斷。" : "");
         $("rMeta").textContent = "REPORT " + rep.id + "・" + fmtTime(rep.time) + (rep.city ? "・" + rep.city : "");
         $("repSummaryRow").innerHTML =
-          (rep.photo ? '<img class="face" src="' + rep.photo + '" alt="檢測照片" />' : "") +
+          (rep.photo ? '<img class="face" src="' + esc(rep.photo) + '" alt="檢測照片" />' : "") +
           '<div class="who"><b>' + esc(rep.name) + '</b><div>性別：' + esc(rep.gender) +
           "・年齡：" + ageYearsOf(rep) + " 歲・檢測時間：" + fmtTime(rep.time) +
           "<br />" + (rep.testType === "full" ? "全面測（正臉＋左右臉＋問卷" + (rep.sideCount ? "，已收側臉 " + rep.sideCount + " 張" : "") + "）" : "快速測（正臉・免問卷）") +
@@ -3140,7 +3304,7 @@
         $("cardWall").innerHTML = "<h3>儀器八項影像卡（原圖示意，非光譜影像）</h3>" +
           '<div class="wallgrid">' + DEVICE_IDS.map(function (id) {
             return '<button class="wallcard" data-dim="' + id + '" data-dotcard="1">' +
-              (rep.photo ? '<span class="wallphoto"><img src="' + rep.photo + '" alt="' + ALLMAP[id].name + ' 檢測照片示意" /></span>'
+              (rep.photo ? '<span class="wallphoto"><img src="' + esc(rep.photo) + '" alt="' + ALLMAP[id].name + ' 檢測照片示意" /></span>'
                          : '<span class="noimg">' + ALLMAP[id].name + "</span>") +
               '<div class="cap">' + ALLMAP[id].name + " <span>" + rep.scores[id] + "</span> 分</div></button>";
           }).join("") + "</div>" +
@@ -3212,7 +3376,7 @@
           "<h3>" + d.name + "・" + s + " 分（" + d.levels[levelIdx(s)] + "）" +
           (d.track === "device" ? "・AI 估算" : "") + "</h3>" +
           '<div class="detailgrid"><div class="detailphoto" data-dotcard="1">' +
-          (rep.photo ? '<span class="wallphoto"><img src="' + rep.photo + '" alt="' + d.name + ' 檢測照片" /></span>'
+          (rep.photo ? '<span class="wallphoto"><img src="' + esc(rep.photo) + '" alt="' + d.name + ' 檢測照片" /></span>'
                      : '<div class="noimg" style="aspect-ratio:1/1;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#0d2a52,#16407c);color:#ecd9a8;font-weight:900;">' + d.name + "</div>") +
           "</div><div>" +
           '<div class="peerbar"><b>' + d.name + '得分與同齡對照</b>' +
@@ -3325,17 +3489,17 @@
           var worst = ids.slice().sort(function (a, b) { return r.scores[a] - r.scores[b]; }).slice(0, 3);
           var mini = ids.map(function (id) { return ALLMAP[id].name + " " + r.scores[id]; }).join("・");
           return '<div class="rep">' +
-            (r.photo ? '<img class="thumb" src="' + r.photo + '" alt="' + esc(r.name) + ' 的檢測照片" />' : "") +
+            (r.photo ? '<img class="thumb" src="' + esc(r.photo) + '" alt="' + esc(r.name) + ' 的檢測照片" />' : "") +
             '<div class="who"><b>' + esc(r.name) + "</b><div>" + fmtTime(r.time) + "・" + ageYearsOf(r) + " 歲・" +
             esc(r.gender) + "・" + esc(r.city) + "・" +
             (r.testType === "full" ? "全面測（含問卷）" : "快速測（免問卷）") + (r.testType === "quick" ? "・照片判讀" : r.usedPhoto ? "・含照片分析" : "・僅問卷") +
             "<br />手機：" + esc(r.phone || "（未填）") + "・郵箱：" + esc(r.email || "（未填）") + "</div></div>" +
             '<div class="osc">' + r.overall + '<span style="font-size:12px;"> 分</span></div>' +
-            '<button class="btn" data-view="' + r.id + '">看完整報告</button>' +
+            '<button class="btn" data-view="' + esc(r.id) + '">看完整報告</button>' +
             '<button class="btn" data-word="' + r.id + '">Word</button>' +
             '<button class="btn" data-excel="' + r.id + '">Excel</button>' +
             '<div class="mini">最需留意：' + worst.map(function (w) { return ALLMAP[w].name + " " + r.scores[w]; }).join("、") +
-            "<br />" + mini + "<br />推薦：" + r.recos.join("、") + "</div></div>";
+            "<br />" + mini + "<br />推薦：" + esc((r.recos || []).join("、")) + "</div></div>";
         }).join("");
         Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (btn) {
           btn.addEventListener("click", function () { openDlg(btn.getAttribute("data-view")); });
@@ -3370,7 +3534,7 @@
           " 分</b>（" + gradeOf(rep.overall) + "）・儀器八項 " + (rep.deviceOverall != null ? rep.deviceOverall : "–") +
           " 分・現有八項 " + (rep.existingOverall != null ? rep.existingOverall : "–") + " 分" +
           (rep.usedPhoto ? "・含照片輔助分析" : "・僅問卷評分") + "</p>" +
-          (rep.photo ? '<img src="' + rep.photo + '" alt="檢測照片" style="width:130px;border-radius:10px;display:block;margin-bottom:8px;" />' : "") +
+          (rep.photo ? '<img src="' + esc(rep.photo) + '" alt="檢測照片" style="width:130px;border-radius:10px;display:block;margin-bottom:8px;" />' : "") +
           "<h3 style='margin:16px 0 6px;font-size:15px;'>檢測人員基本資料</h3>" +
           "<table style='width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;'>" +
           [["姓名", rep.name], ["性別", rep.gender], ["出生年月", rep.birthYear ? rep.birthYear + "/" + rep.birthMonth : ""],
@@ -3410,7 +3574,7 @@
             r.testType === "full" ? "全面測" : "快速測", r.overall,
             r.deviceOverall != null ? r.deviceOverall : "", r.existingOverall != null ? r.existingOverall : ""];
           allIds.forEach(function (id) { base.push(r.scores[id] != null ? r.scores[id] : ""); });
-          base.push(r.recos.join("、"));
+          base.push((r.recos || []).join("、"));
           base.push(r.usedPhoto ? "是" : "否");
           return base;
         });
@@ -3434,7 +3598,7 @@
           var raw = localStorage.getItem(REPORTS_KEY);
           var arr = raw ? JSON.parse(raw) : [];
           if (Array.isArray(arr)) arr.forEach(function (r) {
-            if (r && r.id && !byId[r.id]) { r.time = new Date(r.time); byId[r.id] = r; }
+            if (r && r.id && !byId[r.id]) { byId[r.id] = sanitizeReport(r); }
           });
         } catch (e) {}
         return Object.keys(byId).map(function (k) { return byId[k]; })
@@ -3502,7 +3666,7 @@
             .map(function (kv) { return "<tr><th>" + kv[0] + "</th><td>" + esc(kv[1]) + "</td></tr>"; }).join("");
           var scores = ALL_DIMS.map(function (d) {
             var v = r.scores && r.scores[d.id] != null ? r.scores[d.id] : "–";
-            return "<tr><td>" + d.name + (d.track === "device" ? "（AI 估算）" : "") + "</td><td>" + v + " 分</td><td>" +
+            return "<tr><td>" + d.name + (d.track === "device" ? "（AI 估算）" : "") + "</td><td>" + esc(v) + " 分</td><td>" +
               (v === "–" ? "" : d.levels[levelIdx(v)]) + "</td></tr>";
           }).join("");
           return "<div class='rep'><h2>" + esc(r.name) + " 的檢測報告</h2>" +
@@ -7331,6 +7495,36 @@ var qrcode = function() {
         $("memberTabLogin").addEventListener("click", function () { setMode("login"); });
         $("memberTabRegister").addEventListener("click", function () { setMode("register"); });
 
+        /* 登入/註冊/忘記密碼前端節流：失敗 5 次鎖定 5 分鐘（前端防護，後端仍以 Supabase 限流為準） */
+        var THROTTLE_KEY = "xiadisha.skin.authThrottle.v1";
+        function throttleState() {
+          try { return JSON.parse(localStorage.getItem(THROTTLE_KEY) || "{}") || {}; } catch (e) { return {}; }
+        }
+        function throttleCheck(kind, email) {
+          var s = throttleState()[kind + ":" + email];
+          if (s && s.lockedUntil && s.lockedUntil > Date.now()) {
+            return Math.ceil((s.lockedUntil - Date.now()) / 1000);
+          }
+          return 0;
+        }
+        function throttleFail(kind, email) {
+          try {
+            var all = throttleState(), k = kind + ":" + email;
+            var s = all[k] || { count: 0, lockedUntil: 0 };
+            s.count = (s.count || 0) + 1;
+            if (s.count >= 5) { s.lockedUntil = Date.now() + 5 * 60 * 1000; s.count = 0; }
+            all[k] = s;
+            localStorage.setItem(THROTTLE_KEY, JSON.stringify(all));
+          } catch (e) {}
+        }
+        function throttleClear(kind, email) {
+          try {
+            var all = throttleState();
+            delete all[kind + ":" + email];
+            localStorage.setItem(THROTTLE_KEY, JSON.stringify(all));
+          } catch (e) {}
+        }
+
         $("memberForm").addEventListener("submit", function (event) {
           event.preventDefault();
           if (busy || !configured()) return;
@@ -7344,6 +7538,11 @@ var qrcode = function() {
           }
           var invalid = validEmailPassword(email, password);
           if (invalid) { setMsg(invalid, "error"); return; }
+          var waitSec = throttleCheck(mode, email);
+          if (waitSec > 0) {
+            setMsg("嘗試次數過多，請 " + waitSec + " 秒後再試。", "error");
+            return;
+          }
           setBusy(true);
           setMsg(mode === "login" ? "正在登入…" : "正在註冊…");
           var path = mode === "login" ? "/auth/v1/token?grant_type=password" : "/auth/v1/signup";
@@ -7366,9 +7565,11 @@ var qrcode = function() {
               setMsg("註冊已送出。若站長尚未關閉 Confirm email，請先到信箱點確認信，再回來登入。", "ok");
               return null;
             }
+            throttleClear(mode, email);
             saveSession(next);
             return loadProfileAndEnter(mode === "register" && profile && !profile.approved ? "註冊完成，正在等待開通。" : "");
           }).catch(function (err) {
+            throttleFail(mode, email);
             if (mode === "register" && isDuplicateEmailError(err)) {
               saveSession(null);
               profile = null;
@@ -7390,12 +7591,19 @@ var qrcode = function() {
             $("memberEmail").focus();
             return;
           }
+          var forgotWait = throttleCheck("forgot", email);
+          if (forgotWait > 0) {
+            setMsg("嘗試次數過多，請 " + forgotWait + " 秒後再試。", "error");
+            return;
+          }
           setBusy(true);
           setMsg("正在寄送重設密碼信…");
           var redirect = encodeURIComponent(window.location.origin + window.location.pathname);
           request("/auth/v1/recover?redirect_to=" + redirect, { body: { email: email } }).then(function () {
+            throttleFail("forgot", email);
             setMsg("重設密碼信已寄出，請到信箱點連結設定新密碼。", "ok");
           }).catch(function (err) {
+            throttleFail("forgot", email);
             setMsg(friendlyError(err), "error");
           }).finally(function () { setBusy(false); });
         });
