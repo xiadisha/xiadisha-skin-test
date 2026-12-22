@@ -1588,6 +1588,24 @@
         .top-runner-move,.top-runner-bot{ animation:none !important; }
       }
     </style>
+
+    <style id="ios-black-rect-fix">
+      /* iOS 黑矩形修正：移除 mask 合成，背景與主視覺改固定圖層＋一般 img */
+      body{ background:#f6efe4 !important; }
+      .pearl-bg{ position:fixed !important; inset:0 !important; z-index:0 !important; overflow:hidden; background:#f6efe4 !important; }
+      .pearl-bg-img{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; object-fit:cover !important; object-position:center !important; }
+      .hero-img{
+        position:fixed !important; top:0 !important; right:0 !important; z-index:0 !important;
+        width:min(780px,62vw) !important; height:min(66vh,620px) !important;
+        object-fit:cover !important; object-position:center 16% !important;
+        -webkit-mask-image:none !important; mask-image:none !important;
+        border-bottom-left-radius:36px;
+      }
+      .member-gate,.report-view,header.top,.wrap{ position:relative; z-index:1; }
+      @media (max-width:640px){
+        .hero-img{ width:100% !important; height:48vh !important; object-position:center 14% !important; border-bottom-left-radius:0; }
+      }
+    </style>
   </head>
   <body class="auth-locked">
     <div class="pearl-bg" aria-hidden="true"><img class="pearl-bg-img" src="pearl-bg.webp" alt="" decoding="async"></div>
