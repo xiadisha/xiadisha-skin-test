@@ -1486,9 +1486,37 @@
       }
       @media (max-width:640px){ .brand-logo{ width:64px; top:8px; left:10px; } }
     </style>
+
+    <style id="ios-img-layers">
+      /* iOS 修正：改用一般 img 元素呈現背景與上方主視覺，避免 fixed 背景圖層合成錯誤 */
+      body{ position:relative; }
+      .pearl-bg{ position:absolute !important; inset:0 !important; overflow:hidden; background:#f6efe4 !important; }
+      .pearl-bg-img{
+        position:absolute; top:0; left:0; width:100%; height:100%;
+        object-fit:cover; object-position:center bottom; display:block;
+      }
+      .pearl-hero{ display:none !important; }
+      .hero-img{
+        position:absolute; top:0; right:0; z-index:0; width:min(780px,62vw); height:min(66vh,620px);
+        object-fit:cover; object-position:center 16%; display:block; pointer-events:none;
+        -webkit-mask-image:linear-gradient(90deg, transparent 0, black 14%, black 100%), linear-gradient(180deg, black 74%, transparent 100%);
+        -webkit-mask-composite:source-in;
+        mask-image:linear-gradient(90deg, transparent 0, black 14%, black 100%), linear-gradient(180deg, black 74%, transparent 100%);
+        mask-composite:intersect;
+      }
+      header.top{ background-image:linear-gradient(90deg, rgba(255,252,246,.94) 0%, rgba(255,252,246,.72) 48%, rgba(255,252,246,.10) 100%) !important; }
+      @media (max-width:640px){
+        .hero-img{
+          width:100%; height:48vh; object-position:center 14%;
+          -webkit-mask-image:linear-gradient(180deg, black 76%, transparent 100%);
+          mask-image:linear-gradient(180deg, black 76%, transparent 100%);
+        }
+      }
+    </style>
   </head>
   <body class="auth-locked">
-    <div class="pearl-bg" aria-hidden="true"></div>
+    <div class="pearl-bg" aria-hidden="true"><img class="pearl-bg-img" src="pearl-bg.webp" alt=""></div>
+    <img class="hero-img" src="hero-person.webp" alt="" aria-hidden="true">
     <div class="pearl-hero" aria-hidden="true"></div>
     <img class="brand-logo" src="logo.png" alt="夏蒂紗 XIADISHA">
     <!-- ================= 公開會員版閘門 ================= -->
