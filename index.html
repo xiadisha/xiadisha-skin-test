@@ -1457,6 +1457,26 @@
         background-position:center, right top !important;
       }
     </style>
+
+    <style id="hero-woman-robot-top">
+      /* 系統畫面上方主視覺：白西裝人物＋白色機器人（2026-12-22 使用者指定） */
+      .pearl-hero{
+        width:min(780px,62vw) !important; height:min(66vh,620px) !important;
+        background-size:cover, cover, cover !important;
+        background-position:center, center, center 16% !important;
+      }
+      header.top{ background-size:auto, cover !important; background-position:center, center 18% !important; }
+      @media (max-width:640px){
+        .pearl-hero{
+          width:100vw !important; height:48vh !important;
+          background-size:cover, cover, cover !important;
+          background-position:center, center, center 14% !important;
+        }
+        .member-gate{ padding-top:39vh !important; }
+        .report-view{ padding-top:40vh !important; }
+        header.top{ min-height:250px; background-size:auto, cover !important; background-position:center, center 16% !important; }
+      }
+    </style>
   </head>
   <body class="auth-locked">
     <div class="pearl-bg" aria-hidden="true"></div>
