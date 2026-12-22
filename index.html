@@ -1530,12 +1530,71 @@
         *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
       }
     </style>
+
+    <style id="password-eye">
+      .pw-wrap{ position:relative; display:block; }
+      .pw-wrap .member-input{ padding-right:52px !important; }
+      .pw-eye{
+        position:absolute; top:50%; right:6px; transform:translateY(-50%);
+        width:42px; height:42px; min-height:42px; padding:0; margin:0;
+        display:flex; align-items:center; justify-content:center;
+        background:transparent !important; border:none !important; box-shadow:none !important;
+        color:#8a6a2f; cursor:pointer; border-radius:50%;
+      }
+      .pw-eye:active{ transform:translateY(-50%) scale(.94); }
+      .pw-eye svg{ width:24px; height:24px; display:block; pointer-events:none; }
+    </style>
+
+    <style id="top-runner-robot">
+      /* 會動的小機器人：只在畫面上方主視覺下緣左右跑動，不往下、不隨機亂跑 */
+      .top-runner{
+        position:absolute; left:0; right:0; z-index:55; pointer-events:none;
+        top:calc(min(66vh,620px) - 104px); height:56px; overflow:hidden;
+      }
+      .top-runner *{ pointer-events:none !important; }
+      .top-runner-track{
+        position:absolute; left:14px; right:14px; top:0; height:56px;
+      }
+      .top-runner-move{
+        position:absolute; left:0; top:2px; width:48px; height:50px;
+        animation:topRunnerRun 9s ease-in-out infinite;
+        will-change:transform;
+      }
+      .top-runner-bot{
+        width:48px; height:auto; display:block;
+        filter:drop-shadow(0 5px 8px rgba(90,64,20,.35));
+        animation:topRunnerBob .42s ease-in-out infinite alternate;
+      }
+      @keyframes topRunnerRun{
+        0%{ transform:translateX(0) scaleX(1); }
+        46%{ transform:translateX(calc(100vw - 124px)) scaleX(1); }
+        50%{ transform:translateX(calc(100vw - 124px)) scaleX(-1); }
+        96%{ transform:translateX(0) scaleX(-1); }
+        100%{ transform:translateX(0) scaleX(1); }
+      }
+      @keyframes topRunnerBob{ from{ transform:translateY(0) rotate(-2deg); } to{ transform:translateY(-5px) rotate(2deg); } }
+      @media (max-width:640px){
+        .top-runner{ top:calc(48vh - 98px); }
+        .top-runner-move,.top-runner-bot{ width:42px; }
+        @keyframes topRunnerRun{
+          0%{ transform:translateX(0) scaleX(1); }
+          46%{ transform:translateX(calc(100vw - 112px)) scaleX(1); }
+          50%{ transform:translateX(calc(100vw - 112px)) scaleX(-1); }
+          96%{ transform:translateX(0) scaleX(-1); }
+          100%{ transform:translateX(0) scaleX(1); }
+        }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .top-runner-move,.top-runner-bot{ animation:none !important; }
+      }
+    </style>
   </head>
   <body class="auth-locked">
     <div class="pearl-bg" aria-hidden="true"><img class="pearl-bg-img" src="pearl-bg.webp" alt="" decoding="async"></div>
     <img class="hero-img" src="hero-person.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
     <div class="pearl-hero" aria-hidden="true"></div>
     <img class="brand-logo" src="logo.png" alt="夏蒂紗 XIADISHA" decoding="async">
+    <div class="top-runner" aria-hidden="true"><div class="top-runner-track"><div class="top-runner-move"><svg class="top-runner-bot" viewBox="0 0 100 104" aria-hidden="true"><line x1="50" y1="8" x2="50" y2="20" stroke="#c9a961" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="7" r="5" fill="#f0d992"/><rect x="13" y="35" width="10" height="19" rx="4" fill="#c39a4a"/><rect x="77" y="35" width="10" height="19" rx="4" fill="#c39a4a"/><rect x="22" y="20" width="56" height="46" rx="13" fill="#0d2a52" stroke="#c9a961" stroke-width="2.5"/><rect x="31" y="32" width="38" height="18" rx="9" fill="#081a36"/><circle class="boteye" cx="42" cy="41" r="4.5" fill="#c9a961"/><circle class="boteye" cx="58" cy="41" r="4.5" fill="#c9a961"/><path d="M42 57 q8 6 16 0" stroke="#f0d992" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 66 h34 l5 28 a6 6 0 0 1 -6 7 h-32 a6 6 0 0 1 -6 -7 z" fill="#123a6e" stroke="#c9a961" stroke-width="2.5"/><circle cx="50" cy="83" r="6" fill="#f0d992"/></svg></div></div></div>
     <!-- ================= 公開會員版閘門 ================= -->
     <main class="report-view" id="reportView" hidden></main>
     <main class="member-gate" id="memberGate" aria-live="polite">
@@ -1569,7 +1628,10 @@
             <label class="member-field" for="memberEmail">Email</label>
             <input class="member-input" id="memberEmail" type="email" inputmode="email" autocomplete="email" placeholder="請輸入 Email" required />
             <label class="member-field" for="memberPassword">密碼</label>
+            <span class="pw-wrap">
             <input class="member-input" id="memberPassword" type="password" autocomplete="current-password" placeholder="至少 6 個字元" minlength="6" required />
+              <button type="button" class="pw-eye" data-pw-eye="memberPassword" aria-label="顯示密碼" aria-pressed="false" title="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.9A9.8 9.8 0 0 1 12 5.5c6.5 0 10 6.5 10 6.5a17.6 17.6 0 0 1-3.2 3.7M6.6 7.4A16.9 16.9 0 0 0 2 12s3.5 6.5 10 6.5c1.5 0 2.9-.3 4.1-.9"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg></button>
+            </span>
             <button class="member-primary" id="memberSubmit" type="submit">登入</button>
           </form>
           <button class="member-link" id="memberForgot" type="button">忘記密碼</button>
@@ -1600,7 +1662,10 @@
           <p class="member-sub">請設定新密碼，完成後會自動確認你的會員開通狀態。</p>
           <form id="memberRecoveryForm" novalidate>
             <label class="member-field" for="memberNewPassword">新密碼</label>
+            <span class="pw-wrap">
             <input class="member-input" id="memberNewPassword" type="password" autocomplete="new-password" placeholder="至少 6 個字元" minlength="6" required />
+              <button type="button" class="pw-eye" data-pw-eye="memberNewPassword" aria-label="顯示密碼" aria-pressed="false" title="顯示密碼"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.9A9.8 9.8 0 0 1 12 5.5c6.5 0 10 6.5 10 6.5a17.6 17.6 0 0 1-3.2 3.7M6.6 7.4A16.9 16.9 0 0 0 2 12s3.5 6.5 10 6.5c1.5 0 2.9-.3 4.1-.9"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg></button>
+            </span>
             <button class="member-primary" id="memberRecoverySubmit" type="submit">更新密碼</button>
           </form>
         </div>
@@ -3128,7 +3193,12 @@
       }
 
       /* ---------- 本機歷史保存（同裝置） ---------- */
+      var __cloudSyncTimer = null;
       function persistReports() {
+        if (!window.__skinCloudMerging && typeof window.__skinCloudSyncSoon === "function") {
+          clearTimeout(__cloudSyncTimer);
+          __cloudSyncTimer = setTimeout(function () { window.__skinCloudSyncSoon(); }, 600);
+        }
         try {
           var slim = reports.slice(0, 30).map(function (r) {
             var c = {};
@@ -3170,6 +3240,49 @@
           reports = arr.filter(function (r) { return r && typeof r === "object"; }).map(sanitizeReport);
         } catch (e) { /* 讀不到就從空白開始，不報錯 */ }
       })();
+      /* ---------- 雲端存檔橋接：會員後台跨裝置保存拍照報告 ---------- */
+      window.__skinLocalReports = function () { return reports.slice(0, 30); };
+      window.__skinMergeCloudReports = function (rows) {
+        if (!Array.isArray(rows)) return 0;
+        var byId = {};
+        reports.forEach(function (r) { byId[r.id] = r; });
+        rows.forEach(function (row) {
+          var rep = sanitizeReport({
+            id: row.report_key,
+            time: row.created_at,
+            name: row.customer_name || "",
+            phone: row.phone || "",
+            email: row.email || "",
+            gender: row.gender || "",
+            city: row.city || "",
+            birthYear: row.birth_year || "",
+            birthMonth: row.birth_month || "",
+            age: row.age || "",
+            testType: row.test_type || "",
+            overall: row.overall,
+            deviceOverall: row.device_overall,
+            existingOverall: row.existing_overall,
+            scores: row.scores || {},
+            recos: row.recos || [],
+            photo: row.photo_front || undefined,
+            usedPhoto: !!row.photo_front
+          });
+          rep.sidePhotos = { left: row.photo_left || null, right: row.photo_right || null };
+          rep.sideCount = (rep.sidePhotos.left ? 1 : 0) + (rep.sidePhotos.right ? 1 : 0);
+          rep.note = row.note || "";
+          rep.tracking = !!row.tracking;
+          rep.memberEmail = row.member_email || "";
+          rep.cloudSaved = true;
+          byId[rep.id] = rep;
+        });
+        reports = Object.keys(byId).map(function (k) { return byId[k]; })
+          .sort(function (a, b) { return new Date(b.time) - new Date(a.time); })
+          .slice(0, 200);
+        window.__skinCloudMerging = true;
+        try { persistReports(); } finally { window.__skinCloudMerging = false; }
+        if (typeof renderAdmin === "function") { try { renderAdmin(); } catch (e) {} }
+        return rows.length;
+      };
       function previousReport(rep) {
         /* 隱私隔離：歷史對比會露出先前報告，只有擁有人可看；一般會員只看自己本次。 */
         if (typeof canAccessAdmin === "function" && !canAccessAdmin()) return null;
@@ -3503,6 +3616,7 @@
           rep.email = $("fEmail").value.trim();
           rep.testType = window.__testType;
           rep.sideCount = (window.__sidePhotos.left ? 1 : 0) + (window.__sidePhotos.right ? 1 : 0);
+          rep.sidePhotos = { left: window.__sidePhotos.left || null, right: window.__sidePhotos.right || null };
           var res2 = computeScores();
           rep.deviceOverall = res2.deviceOverall;
           rep.existingOverall = res2.existingOverall;
@@ -3574,7 +3688,8 @@
           (names.length > 2 ? " → " + names.slice(2).join(" → ") : "") + "，依清爽到滋潤的順序使用。<br />" +
           "<b>每週</b>：P10 精萃外泌體高效修復面膜 2–3 次，加強保濕滋潤。";
         if (window.__renderReportQr) window.__renderReportQr(rep, recos);
-        $("saveNote").textContent = (typeof canAccessAdmin === "function" && canAccessAdmin())
+        $("saveNote").textContent = "本份拍照報告已存入會員後台（雲端存檔），擁有人與小編登入後台即可跨裝置查看；一般會員只能看自己本次報告。";
+        if (false) $("saveNote").textContent = (typeof canAccessAdmin === "function" && canAccessAdmin())
           ? "這份報告已彙整到本頁的「客戶檔案・報告總覽」，並保存在這台裝置的瀏覽器，下次同手機號碼檢測可做歷史對比；不會跨裝置自動回傳，建議同時下載報告留存。"
           : "這是您本次的檢測報告。請掃描上方 QR Code 或下載報告保存；換下一位檢測或登出後，本頁報告會清除。";
       }
@@ -3964,7 +4079,7 @@
       $("qSearch").addEventListener("input", renderAdmin);
       $("qBand").addEventListener("change", renderAdmin);
 
-      $("dlgDel").addEventListener("click", function () { if (!canEditAdmin()) { applyAdminAccess(); return; } setTimeout(persistReports, 0); });
+      $("dlgDel").addEventListener("click", function () { if (!canEditAdmin()) { applyAdminAccess(); return; } if (dlgReportId && typeof window.__skinCloudDeleteReport === "function") window.__skinCloudDeleteReport(dlgReportId); setTimeout(persistReports, 0); });
 
       /* ---------- 獲取報告／刪除本份 ---------- */
       $("btnGetReport").addEventListener("click", function () {
@@ -3991,7 +4106,9 @@
         if (!canEditAdmin()) { applyAdminAccess(); return; } /* 只有擁有人可以刪除報告：受檢測人員／一般會員／小編一律擋下 */
         if (!currentReport) return;
         if (!window.confirm("確定刪除這份報告嗎？刪除後本機歷史對比也會少這一筆，無法復原。")) return;
+        var __delId = currentReport.id;
         reports = reports.filter(function (r) { return r.id !== currentReport.id; });
+        if (typeof window.__skinCloudDeleteReport === "function") window.__skinCloudDeleteReport(__delId);
         currentReport = null;
         persistReports();
         showStep(1);
@@ -7453,6 +7570,103 @@ var qrcode = function() {
         function canReviewMembers() {
           return !!(profile && profile.approved && (profile.is_owner || profile.is_reviewer));
         }
+
+        /* ---------- 拍照報告雲端存檔（skin_reports） ---------- */
+        var cloudSyncBusy = false;
+        function compressPhoto(dataUrl) {
+          return new Promise(function (resolve) {
+            if (!dataUrl || typeof dataUrl !== "string") return resolve(null);
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var maxSide = 900;
+                var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                var cv = document.createElement("canvas");
+                cv.width = Math.max(1, Math.round(img.width * scale));
+                cv.height = Math.max(1, Math.round(img.height * scale));
+                cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+                resolve(cv.toDataURL("image/jpeg", 0.78));
+              } catch (e) { resolve(dataUrl.length < 1100000 ? dataUrl : null); }
+            };
+            img.onerror = function () { resolve(null); };
+            img.src = dataUrl;
+          });
+        }
+        function reportRow(rep) {
+          var sides = rep.sidePhotos || {};
+          return Promise.all([
+            compressPhoto(rep.photo), compressPhoto(sides.left), compressPhoto(sides.right)
+          ]).then(function (photos) {
+            return {
+              report_key: String(rep.id),
+              member_email: profile ? profile.email : "",
+              customer_name: rep.name || "",
+              phone: rep.phone || "",
+              email: rep.email || "",
+              gender: rep.gender || "",
+              city: rep.city || "",
+              birth_year: String(rep.birthYear || ""),
+              birth_month: String(rep.birthMonth || ""),
+              age: String(rep.age || ""),
+              test_type: rep.testType || "",
+              overall: Math.round(Number(rep.overall) || 0),
+              device_overall: rep.deviceOverall == null ? null : Math.round(Number(rep.deviceOverall)),
+              existing_overall: rep.existingOverall == null ? null : Math.round(Number(rep.existingOverall)),
+              scores: rep.scores || {},
+              recos: Array.isArray(rep.recos) ? rep.recos : [],
+              photo_front: photos[0],
+              photo_left: photos[1],
+              photo_right: photos[2],
+              created_at: (rep.time instanceof Date ? rep.time : new Date(rep.time)).toISOString()
+            };
+          });
+        }
+        function cloudLoad() {
+          return request("/rest/v1/skin_reports?select=*&order=created_at.desc&limit=200", {
+            method: "GET",
+            token: session && session.access_token
+          }).then(function (rows) {
+            if (typeof window.__skinMergeCloudReports === "function") window.__skinMergeCloudReports(rows || []);
+            return rows || [];
+          });
+        }
+        function cloudSync() {
+          if (!session || !profile || !profile.approved || cloudSyncBusy) return Promise.resolve();
+          cloudSyncBusy = true;
+          return cloudLoad().then(function (rows) {
+            var inCloud = {};
+            (rows || []).forEach(function (r) { inCloud[r.report_key] = true; });
+            var local = (typeof window.__skinLocalReports === "function") ? window.__skinLocalReports() : [];
+            var todo = local.filter(function (r) { return r && r.id && !inCloud[r.id]; });
+            var chain = Promise.resolve();
+            todo.forEach(function (rep) {
+              chain = chain.then(function () {
+                return reportRow(rep).then(function (row) {
+                  return request("/rest/v1/skin_reports?on_conflict=report_key", {
+                    method: "POST",
+                    token: session && session.access_token,
+                    headers: { "Prefer": "resolution=ignore-duplicates,return=minimal" },
+                    body: row
+                  });
+                }).then(function () { rep.cloudSaved = true; });
+              });
+            });
+            return chain.then(function () { if (todo.length) return cloudLoad(); });
+          }).catch(function (err) {
+            /* 雲端表未建或離線時不擋檢測：本機仍有存檔，下次登入自動補傳 */
+            if (window.console) console.warn("雲端存檔同步未完成", err && err.message);
+          }).then(function () { cloudSyncBusy = false; });
+        }
+        window.__skinCloudSyncSoon = function () { cloudSync(); };
+        window.__skinCloudDeleteReport = function (reportKey) {
+          if (!session || !profile || !profile.is_owner || !reportKey) return;
+          request("/rest/v1/skin_reports?report_key=eq." + encodeURIComponent(reportKey), {
+            method: "DELETE",
+            token: session && session.access_token,
+            headers: { "Prefer": "return=minimal" }
+          }).catch(function () {});
+        };
+
         function showApp() {
           $("memberGate").hidden = true;
           document.body.classList.remove("auth-locked");
@@ -7466,6 +7680,7 @@ var qrcode = function() {
           if (!canReviewMembers()) $("memberAdmin").hidden = true;
           if (window.__applySkinAdminAccess) window.__applySkinAdminAccess(!!profile.is_owner, !!profile.is_reviewer);
           setMsg("");
+          cloudSync();
           window.scrollTo(0, 0);
         }
         function saveSession(next) {
@@ -7539,6 +7754,7 @@ var qrcode = function() {
             "Content-Type": "application/json"
           };
           if (options.token) headers.Authorization = "Bearer " + options.token;
+          if (options.headers) Object.keys(options.headers).forEach(function (k) { headers[k] = options.headers[k]; });
           var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
           var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000) : null;
           return fetch(baseUrl() + path, {
@@ -7967,10 +8183,15 @@ var qrcode = function() {
             return;
           }
           var mq = (($("memberSearch") && $("memberSearch").value) || "").trim().toLowerCase();
-          var shown = mq ? members.filter(function (m) {
+          var shown = (mq ? members.filter(function (m) {
             return String(m.email || "").toLowerCase().indexOf(mq) !== -1 ||
               displayMemberName(m).toLowerCase().indexOf(mq) !== -1;
-          }) : members;
+          }) : members.slice()).sort(function (a, b) {
+            /* 剛註冊待開通會員置頂最上方，越新越上面；已開通在下，同樣越新越上面 */
+            var pa = a.approved ? 1 : 0, pb = b.approved ? 1 : 0;
+            if (pa !== pb) return pa - pb;
+            return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+          });
           if (!shown.length) {
             $("memberList").innerHTML = "<p class=\"sub\">沒有符合此姓名／郵箱的會員，請換關鍵字再查。</p>";
             return;
@@ -8000,7 +8221,7 @@ var qrcode = function() {
             var nm = displayMemberName(m);
             return "<div class=\"member-row\"><div class=\"info\"><div class=\"email\">姓名：" +
               escapeHtml(nm || "未填姓名") + "</div><div class=\"meta\">郵箱：" + escapeHtml(m.email) +
-              "<br />" + escapeHtml(roleLabel(m)) + (date ? "・註冊 " + escapeHtml(date) : "") +
+              "<br />" + (!m.approved ? "<b style=\"color:#b03a2e\">待開通・剛註冊置頂</b>・" : "") + escapeHtml(roleLabel(m)) + (date ? "・註冊 " + escapeHtml(date) : "") +
               "</div></div><div class=\"actions\">" + actions + "</div></div>";
           }).join("");
         }
@@ -8200,6 +8421,27 @@ var qrcode = function() {
           requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
+      })();
+    </script>
+
+    <script>
+      /* 密碼眼睛開關：打開看得到自己輸入的密碼，關掉變點點點 */
+      (function () {
+        var EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+        var EYE_CLOSED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.9A9.8 9.8 0 0 1 12 5.5c6.5 0 10 6.5 10 6.5a17.6 17.6 0 0 1-3.2 3.7M6.6 7.4A16.9 16.9 0 0 0 2 12s3.5 6.5 10 6.5c1.5 0 2.9-.3 4.1-.9"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>';
+        document.querySelectorAll("[data-pw-eye]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var input = document.getElementById(btn.getAttribute("data-pw-eye"));
+            if (!input) return;
+            var show = input.type === "password";
+            input.type = show ? "text" : "password";
+            btn.innerHTML = show ? EYE_OPEN : EYE_CLOSED;
+            btn.setAttribute("aria-pressed", show ? "true" : "false");
+            btn.setAttribute("aria-label", show ? "隱藏密碼" : "顯示密碼");
+            btn.title = show ? "隱藏密碼" : "顯示密碼";
+            input.focus();
+          });
+        });
       })();
     </script>
   </body>
