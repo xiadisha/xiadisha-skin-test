@@ -1324,8 +1324,80 @@
         body{ background-size:auto, auto, auto, auto, 190px 190px !important; }
       }
     </style>
+
+    <style id="pearl-hero-person-product">
+      /* ===== 人物＋產品保留：珍珠貝殼金線滿版底＋肌膚管理師手拿產品主視覺（2026-12-22 使用者指定）===== */
+      body::after{ display:none !important; }
+      body::after{
+        content:""; position:fixed; top:0; right:0; z-index:-1; pointer-events:none;
+        width:min(560px, 62vw); height:min(58vh, 560px);
+        background:
+          linear-gradient(90deg, rgba(248,242,231,.96) 0%, rgba(248,242,231,.55) 18%, rgba(248,242,231,0) 42%),
+          linear-gradient(180deg, rgba(248,242,231,0) 55%, rgba(248,242,231,.72) 84%, #f8f2e7 100%),
+          var(--skin-bg) 76% 10% / cover no-repeat;
+        -webkit-mask-image:linear-gradient(90deg, transparent 0, black 16%, black 100%), linear-gradient(180deg, black 72%, transparent 100%);
+        -webkit-mask-composite:source-in;
+        mask-image:linear-gradient(90deg, transparent 0, black 16%, black 100%), linear-gradient(180deg, black 72%, transparent 100%);
+        mask-composite:intersect;
+      }
+      header.top{
+        background-image:
+          linear-gradient(90deg, rgba(248,242,231,.97) 0%, rgba(248,242,231,.88) 42%, rgba(248,242,231,.28) 72%, rgba(248,242,231,.05) 100%),
+          linear-gradient(180deg, rgba(248,242,231,.10) 0%, rgba(248,242,231,.62) 100%),
+          var(--skin-bg) 82% 8% / auto 320px no-repeat;
+        background-size:auto, auto, auto 320px;
+        background-repeat:no-repeat, no-repeat, no-repeat;
+        background-position:center, center, right -30px top -12px;
+      }
+      @media (min-width:641px){
+        .member-gate{ justify-content:flex-start; padding-left:max(24px, calc((100vw - 1060px)/2 + 16px)); }
+      }
+      @media (max-width:640px){
+        body::after{
+          width:100vw; height:40vh;
+          background:
+            linear-gradient(90deg, rgba(248,242,231,.72) 0%, rgba(248,242,231,.18) 34%, rgba(248,242,231,0) 58%),
+            linear-gradient(180deg, rgba(248,242,231,0) 52%, rgba(248,242,231,.78) 86%, #f8f2e7 100%),
+            var(--skin-bg) 84% 6% / cover no-repeat;
+        }
+        .member-gate{ align-items:flex-start !important; padding-top:31vh !important; }
+        .report-view{ padding-top:32vh !important; }
+        header.top{
+          min-height:228px;
+          background-image:
+            linear-gradient(90deg, rgba(248,242,231,.96) 0%, rgba(248,242,231,.82) 46%, rgba(248,242,231,.18) 76%, rgba(248,242,231,.02) 100%),
+            linear-gradient(180deg, rgba(248,242,231,.06) 0%, rgba(248,242,231,.58) 100%),
+            var(--skin-bg) 88% 4% / auto 300px no-repeat;
+          background-size:auto, auto, auto 300px;
+          background-position:center, center, right -52px top -8px;
+        }
+        header.top .tabs{ margin-top:84px; }
+      }
+    </style>
+
+    <style id="pearl-hero-div">
+      .pearl-hero{
+        position:fixed; top:0; right:0; z-index:0; pointer-events:none;
+        width:min(640px,58vw); height:min(64vh,600px);
+        background:
+          linear-gradient(90deg, rgba(248,242,231,.97) 0%, rgba(248,242,231,.55) 20%, rgba(248,242,231,0) 46%),
+          linear-gradient(180deg, rgba(248,242,231,0) 52%, rgba(248,242,231,.74) 85%, #f8f2e7 100%),
+          var(--skin-bg) 76% 8% / cover no-repeat;
+      }
+      .member-gate,header.top,.wrap,.member-bar,footer,.report-view{ position:relative; z-index:1; }
+      @media (max-width:640px){
+        .pearl-hero{
+          width:100vw; height:42vh;
+          background:
+            linear-gradient(90deg, rgba(248,242,231,.78) 0%, rgba(248,242,231,.22) 36%, rgba(248,242,231,0) 60%),
+            linear-gradient(180deg, rgba(248,242,231,0) 50%, rgba(248,242,231,.80) 86%, #f8f2e7 100%),
+            var(--skin-bg) 84% 6% / cover no-repeat;
+        }
+      }
+    </style>
   </head>
   <body class="auth-locked">
+    <div class="pearl-hero" aria-hidden="true"></div>
     <!-- ================= 公開會員版閘門 ================= -->
     <main class="report-view" id="reportView" hidden></main>
     <main class="member-gate" id="memberGate" aria-live="polite">
