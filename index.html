@@ -3021,6 +3021,8 @@
           dims +
           "<h3 style='margin:18px 0 6px;font-size:16px;'>推薦產品</h3>" +
           "<p style='margin:0;font-size:14.5px;line-height:1.9;'>" + rep.recos.map(function(c){ var p = PRODUCTS[c]; return c + " " + p.name + "（" + p.tags.join("、") + "）"; }).join("<br />") + "</p>";
+        $("dlgBody").innerHTML += "<h3 style='margin:18px 0 6px;font-size:16px;'>掃描 QR Code 看檢測資訊表</h3><p class='sub'>請客戶用手機相機掃描，即可得到本次檢測資訊表。請只給本人掃描，不要公開分享。</p><div style='display:flex;gap:16px;flex-wrap:wrap;'><div style='text-align:center;'><div id='dlgQrSummary' style='background:#fff;padding:8px;border-radius:10px;'></div><div style='font-size:13px;margin-top:4px;'>掃描看報告摘要</div></div><div style='text-align:center;'><div id='dlgQrWeb' style='background:#fff;padding:8px;border-radius:10px;'></div><div style='font-size:13px;margin-top:4px;'>掃描開報告網頁</div></div></div>";
+        try{ if(window.__qrFor && window.__drawQrInto){ var q=window.__qrFor(rep); window.__drawQrInto(document.getElementById("dlgQrSummary"), q.summary, "L"); window.__drawQrInto(document.getElementById("dlgQrWeb"), q.web, "M"); } }catch(e){}
         var dlg = $("dlg");
         if (typeof dlg.showModal === "function") { dlg.showModal(); }
         else { dlg.setAttribute("open", ""); }
@@ -7419,6 +7421,8 @@ var qrcode = function() {
             if (ok1 || ok2) $("qrCard").classList.remove("hidden");
             else clearQr();
             window.__lastReportQr = { summary: summary, web: web };
+            window.__qrFor = function(r){ return { summary: summaryText(r, r.recos||[]), web: REPORT_URL + "#r=" + b64urlEncode(JSON.stringify(reportJson(r, r.recos||[]))) }; };
+            window.__drawQrInto = drawQr;
           } catch (e) { clearQr(); }
         };
         ["btnAgain", "btnDeleteReport"].forEach(function (id) {
