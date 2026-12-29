@@ -2901,7 +2901,7 @@
         lines.push("報告編號：" + rep.id + "　時間：" + fmtTime(rep.time));
         lines.push("姓名：" + rep.name + "　年齡層：" + rep.age + "　性別：" + rep.gender + "　居住：" + rep.city);
         if (rep.phone) lines.push("手機：" + rep.phone);
-        lines.push("綜合評分：" + rep.overall + " 分（" + gradeOf(rep.overall) + "）" + (rep.usedPhoto ? "（含照片輔助分析）" : "（僅問卷評分）"));
+        lines.push("綜合評分：" + rep.overall + " 分（" + gradeOf(rep.overall) + "）" + (rep.usedPhoto ? "（含照片輔助分析・判讀信心：臉部完整入鏡＋明亮白光＋素顏無濾鏡時最高，側臉或臉太小請重拍正臉）" : "（僅問卷評分）"));
         lines.push("---- 八項膚況 ----");
         DIMS.forEach(function(d){ lines.push(d.name + "：" + rep.scores[d.id] + " 分（" + levelOf(rep.scores[d.id]).t + "）"); });
         lines.push("---- 推薦產品（夏蒂紗外泌體保養品全系列） ----");
