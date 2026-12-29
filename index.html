@@ -2602,7 +2602,7 @@
         function gain(v){ return Math.max(0.70, Math.min(1.22, target / Math.max(1, v))); }
         var gains = illumAvg ? [gain(ref[0]), gain(ref[1]), gain(ref[2])] : [1,1,1];
         var n=0, sumL=0, sumRawL=0, hi=0, lums=[], redRatioSum=0, redAreaN=0, skinN=0;
-        var cheekRed=0, cheekN=0, foreRed=0, foreN=0;
+        var cheekRed=0, cheekN=0, foreRed=0, foreN=0, cheekVals=[];
         for (var yy = 0; yy < H; yy += 2){
           for (var xx = 0; xx < W; xx += 2){
             if (!inFace(xx,yy)) continue;
@@ -2617,7 +2617,7 @@
             if (L2 > 208 && (mx2-mn2) < 40) hi++;
             if (c2[0] > 80 && c2[0] > c2[1] && c2[1] >= c2[2] && (mx2-mn2) > 18) skinN++;
             var nx=xx/W, ny=yy/H;
-            if (ny>0.48 && ny<0.72 && ((nx>0.16&&nx<0.40)||(nx>0.60&&nx<0.84))){ cheekRed+=rr; cheekN++; }
+            if (ny>0.42 && ny<0.74 && ((nx>0.12&&nx<0.42)||(nx>0.58&&nx<0.88))){ cheekRed+=rr; cheekN++; cheekVals.push(rr); }
             if (ny>0.16 && ny<0.34 && nx>0.34 && nx<0.66){ foreRed+=rr; foreN++; }
           }
         }
@@ -2628,6 +2628,7 @@
         var redRatio = redRatioSum/Math.max(1,n);
         var cheekRatio = cheekN ? cheekRed/cheekN : redRatio;
         var foreRatio = foreN ? foreRed/foreN : redRatio;
+        cheekVals.sort(function(a,b){return b-a;}); var hotN=Math.max(1,Math.round(cheekVals.length*0.10)), hotSum=0; for(var hi2=0;hi2<hotN;hi2++) hotSum+=cheekVals[hi2]||0; var cheekHot=cheekVals.length?hotSum/hotN:0;
         var redArea = Math.round(redAreaN/Math.max(1,n)*100);
         var faceFill = Math.round(skinN/Math.max(1,n)*100);
         var tooDark = faceL < 72 || lum(frameAvg) < 55;
@@ -2639,7 +2640,7 @@
           tooDark ? "光線不足" : warmLight ? "暖色光源" : "光線過曝";
         return {
           bright: clamp((faceCalL - 45) / 1.55, 3, 100),
-          red: clamp((redRatio - 0.07) * 420 + Math.max(0, cheekRatio-foreRatio) * 90, 3, 100),
+          red: clamp(Math.max((redRatio - 0.07) * 420, (cheekRatio - 0.10) * 380, (cheekHot - 0.16) * 520) + Math.max(0, cheekRatio-foreRatio) * 140, 3, 100), cheekRed: clamp(Math.max((cheekRatio - 0.10) * 380, (cheekHot - 0.16) * 520), 3, 100), cheekHot: Math.round(cheekHot*1000)/1000,
           redArea: redArea,
           oil: clamp((hi/Math.max(1,n)) * 260, 3, 100),
           tex: clamp(100 - sd * 1.65, 3, 100),
@@ -2652,17 +2653,19 @@
       window.__sensitiveScore = function(m, quizDryPenalty){
         if (!m) return clamp(90 - (quizDryPenalty || 0) * 0.4, 55, 96);
         var signals = 0;
-        if (m.red >= 62) signals++;
-        if ((m.redArea || 0) >= 22) signals++;
+        if (m.red >= 50) signals++;
+        if ((m.cheekRed || 0) >= 45) signals++;
+        if ((m.redArea || 0) >= 14) signals++;
         if (m.tex <= 52) signals++;
         if ((quizDryPenalty || 0) >= 13) signals++;
         var penalty =
-          Math.min(12, Math.max(0, m.red - 58) * 0.28) +
-          Math.min(12, Math.max(0, (m.redArea || 0) - 18) * 0.35) +
+          Math.min(22, Math.max(0, m.red - 42) * 0.45) +
+          Math.min(18, Math.max(0, (m.cheekRed || 0) - 38) * 0.40) +
+          Math.min(14, Math.max(0, (m.redArea || 0) - 10) * 0.45) +
           Math.min(7, Math.max(0, 55 - m.tex) * 0.18) +
           Math.min(9, (quizDryPenalty || 0) * 0.35);
-        if (signals < 2) return clamp(Math.max(85, 94 - penalty * 0.35), 85, 96);
-        return clamp(94 - penalty, 45, 96);
+        if (signals < 1) return clamp(Math.max(85, 94 - penalty * 0.35), 85, 96);
+        return clamp(94 - penalty, 38, 96);
       };
       window.__analyzeLightSource = function(source){ return analyzePhoto(source); };
       window.__checkPhotoLight = function(data, cb){
