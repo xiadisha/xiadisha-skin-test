@@ -2649,7 +2649,8 @@
           warmRatio: Math.round(warmRatio*100)/100, faceLuminance: Math.round(faceL)
         };
       }
-      /* 敏感保守判定：單一訊號不判敏感；多訊號同時成立才明顯扣分 */
+      /* 全球基準導入（2026-12-29）：紅度分級 輕度82.5-99.9／中度62.5-82.4／重度52.5-62.4／極重0-52.4（Dermatology and Therapy 2026，Perfect Corp 14參數）；泛紅面積 <10%幾乎無、10-25%輕度、25-50%中度、>50%重度（Kesty redness scale）。敏感分連動綜合上限。*/
+      /* 敏感判定：單一訊號不判敏感；多訊號同時成立才明顯扣分 */
       window.__sensitiveScore = function(m, quizDryPenalty){
         if (!m) return clamp(90 - (quizDryPenalty || 0) * 0.4, 55, 96);
         var signals = 0;
@@ -3200,7 +3201,7 @@
           var qDev = qAvg(DEVICE_IDS), qEx = qAvg(EXISTING_IDS);
           return {
             scores: scores,
-            overall: Math.round((qDev + qEx) / 2),
+            overall: Math.min(Math.round((qDev + qEx) / 2), scores.sensitive<=44?62:scores.sensitive<=54?66:scores.sensitive<=64?70:scores.sensitive<=69?74:100),
             deviceOverall: qDev,
             existingOverall: qEx,
             usedPhoto: !!photoMetrics,
@@ -3237,7 +3238,7 @@
         var deviceOverall = avg(DEVICE_IDS), existingOverall = avg(EXISTING_IDS);
         return {
           scores: scores,
-          overall: Math.round((deviceOverall + existingOverall) / 2),
+          overall: Math.min(Math.round((deviceOverall + existingOverall) / 2), scores.sensitive<=44?62:scores.sensitive<=54?66:scores.sensitive<=64?70:scores.sensitive<=69?74:100),
           deviceOverall: deviceOverall,
           existingOverall: existingOverall,
           usedPhoto: usedPhoto
